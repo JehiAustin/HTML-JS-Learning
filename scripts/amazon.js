@@ -73,7 +73,7 @@ products.forEach((product)=>{
           </div>
 
           <button class="add-to-cart-button button-primary js-add-to-cart"
-          data-product-name="${product.name}">
+          data-product-id="${product.id}">
             Add to Cart
           </button>
         </div>`
@@ -87,12 +87,26 @@ document.querySelectorAll('.js-add-to-cart')
 .forEach((button)=>{
   button.addEventListener('click',()=>{
     // console.log('add to cart')
-    const productName = button.dataset.productName
-    cart.push({
-      productName: productName,
+    const productId = button.dataset.productId
+
+    let matchingIterm;
+
+    cart.forEach((iterm)=>{
+      if(productId===iterm.productId){
+         matchingIterm = iterm
+      }
+    })
+
+    if(matchingIterm){
+      matchingIterm.quantity+=1;
+    }else{  
+      cart.push({
+      productId: productId,
       quantity : 1
 
-    })
+    })}
+
+
 console.log(cart)
   })
 })
