@@ -51,3 +51,17 @@ export function addtoCart(productId){
     cart = newcart;
     savetolocalStorage();
   }
+
+  export function updatedeliveryOption (productId,deliveryOptionId){
+     let matchingIterm;
+
+    cart.forEach((cartIterm)=>{
+      if(productId===cartIterm.productId){
+         matchingIterm = cartIterm
+      }
+    })
+
+    matchingIterm.deliveryoptionId = deliveryOptionId
+
+    savetolocalStorage();
+  }
