@@ -8,6 +8,8 @@ const today = dayjs()
 const deliverydate = today.add(7,'days')
 console.log(deliverydate.format('dddd, MMMM D'));
 
+function renderorderSummery (){
+
 let cartsummeryHTML = '';
 
 cart.forEach((cartIterm)=>{
@@ -146,5 +148,9 @@ document.querySelectorAll('.js-delivery-option')
   element.addEventListener('click',()=>{
     const {productId,deliveryOptionId}=element.dataset
     updatedeliveryOption(productId,deliveryOptionId);
+    renderorderSummery();
   })
 })
+}
+
+renderorderSummery()
